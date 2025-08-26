@@ -233,6 +233,8 @@ class FedKrum(Server):
         print("\nAverage time cost per round.")
         print(sum(self.Budget[1:])/len(self.Budget[1:]))
 
+        self.time_cost_list.append(self.Budget[-1])
+
         self.save_results()
         self.save_global_model()
 

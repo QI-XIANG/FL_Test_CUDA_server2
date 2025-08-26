@@ -1,0 +1,14 @@
+artifact_uri: file:///home/dslab/qixiang/FL_Test_CUDA/code/system/mlruns/910438939082808315/c618ab35b9854a7d87536017e553b32a/artifacts
+end_time: 1754520960821
+entry_point_name: ''
+experiment_id: '910438939082808315'
+lifecycle_stage: active
+run_id: c618ab35b9854a7d87536017e553b32a
+run_name: noniid_wbn_2_contribution
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754518784651
+status: 3
+tags: []
+user_id: dslab

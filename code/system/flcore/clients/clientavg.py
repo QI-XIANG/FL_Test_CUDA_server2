@@ -3,7 +3,6 @@ import torch.nn as nn
 import numpy as np
 import time
 from flcore.clients.clientbase import Client
-from utils.privacy import *
 
 class clientAVG(Client):
     def __init__(self, args, id, train_samples, test_samples, **kwargs):
@@ -32,12 +31,6 @@ class clientAVG(Client):
         #trainloader = self.load_train_data()
         trainloader = self.trainDataLoader
         self.model.train()
-
-        # 差分隱私初始化
-        if self.privacy:
-            self.model, self.optimizer, trainloader, privacy_engine = initialize_dp(
-                self.model, self.optimizer, trainloader, self.dp_sigma
-            )
 
         start_time = time.time()
         
@@ -84,10 +77,6 @@ class clientAVG(Client):
 
         self.train_time_cost['num_rounds'] += 1
         self.train_time_cost['total_cost'] += time.time() - start_time
-
-        if self.privacy:
-            eps, DELTA = get_dp_params(privacy_engine)
-            print(f"客戶端 {self.id}: epsilon = {eps:.2f}, delta = {DELTA}")
 
 
     def compute_loss(self):
@@ -142,5 +131,3 @@ class clientAVG(Client):
         gradient_matrix = gradient_matrix.cpu().numpy()
 
         return gradient_matrix
-    
-    

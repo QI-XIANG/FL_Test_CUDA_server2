@@ -82,7 +82,7 @@ def run(args):
                 args.model = FedAvgCNN(in_features=1, num_classes=args.num_classes, dim=1024).to(args.device)
             elif "fmnist600" in args.dataset:
                 args.model = FedAvgCNN(in_features=1, num_classes=args.num_classes, dim=1024).to(args.device)
-            elif "Cifar10_20" in args.dataset:
+            elif "Cifar10_100" in args.dataset:
                 args.model = FedAvgCNN(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)
             elif "Cifar100_100_alpha01" in args.dataset:
                 #args.model = FedProtoCifar100().to(args.device)
@@ -99,8 +99,8 @@ def run(args):
                 #args.model = FedProtoCIFAR100_ShuffleNetV2().to(args.device) #can't train well, give up
                 args.model = FedAvgCNN(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)
                 #args.model = FedAvgCNN_V2(in_features=3, num_classes=args.num_classes).to(args.device)
-            elif "Cifar100_150_alpha01" in args.dataset:
-                args.model = FedAvgCNN(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)
+            elif "Cifar100_50_alpha01" in args.dataset:
+                args.model = FedAvgCNN_V2(in_features=3, num_classes=args.num_classes).to(args.device)
             elif "Cifar100_200_alpha01" in args.dataset:
                 args.model = FedAvgCNN(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)
             elif "Cifar100_250_alpha01" in args.dataset:
@@ -127,7 +127,7 @@ def run(args):
                 args.model = Digit5CNN().to(args.device)
             elif "CelebA" in args.dataset:
                 args.model = CelebAMultiLabelCNN().to(args.device)
-            elif "GTSRB20" in args.dataset:
+            elif "GTSRB100_alpha01" in args.dataset:
                 args.model = FedAvgCNN3(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)
             elif "SVHN20" in args.dataset:
                 args.model = FedAvgCNN3(in_features=3, num_classes=args.num_classes, dim=1600).to(args.device)

@@ -7,7 +7,7 @@ import time
 from torch.utils.data import Dataset, DataLoader
 from sklearn.metrics import f1_score, precision_recall_curve, auc as sklearn_auc
 import random
-from utils.privacy import *
+#from utils.privacy import *
 from flcore.clients.clientbase_lstm import Client
 
 # clientAVG 類，繼承自 Client，支援 Shakespeare 語言建模
@@ -27,10 +27,10 @@ class clientAVG(Client):
         trainloader = self.load_train_data()
         self.model.train()
 
-        if self.privacy:
+        '''if self.privacy:
             self.model, self.optimizer, trainloader, privacy_engine = initialize_dp(
                 self.model, self.optimizer, trainloader, self.dp_sigma
-            )
+            )'''
 
         start_time = time.time()
         max_local_steps = self.local_epochs
@@ -55,9 +55,9 @@ class clientAVG(Client):
         self.train_time_cost['num_rounds'] += 1
         self.train_time_cost['total_cost'] += time.time() - start_time
 
-        if self.privacy:
+        '''if self.privacy:
             eps, DELTA = get_dp_params(privacy_engine)
-            print(f"Client {self.id}: epsilon = {eps:.2f}, delta = {DELTA}")
+            print(f"Client {self.id}: epsilon = {eps:.2f}, delta = {DELTA}")'''
 
     def compute_loss(self):
         """
